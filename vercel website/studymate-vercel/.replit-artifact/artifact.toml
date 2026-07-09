@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "StudyMate AI"
+version = "1.0.0"
+id = "artifacts/studymate"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24152
+
+[services.development]
+run = "pnpm --filter @workspace/studymate run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/studymate", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/studymate/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24152"
+BASE_PATH = "/"
